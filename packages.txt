@@ -11,4 +11,10 @@ libx11-dev
 libxaw7-dev
 libxt-dev
 libxmu-dev
-pgplot5
+libtirpc-dev
+libxext-dev
+libxrender-dev
+libxpm-dev
+libmotif-dev
+libcairo2-dev
+libfontconfig1-dev
