@@ -1,1 +1,0 @@
-"""BRATS Web application package."""
