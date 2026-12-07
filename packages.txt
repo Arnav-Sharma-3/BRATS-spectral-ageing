@@ -18,3 +18,8 @@ libxpm-dev
 libmotif-dev
 libcairo2-dev
 libfontconfig1-dev
+
+# PGPLOT is in Debian's non-free component, which Streamlit Cloud's
+# base apt configuration does not expose. See README for Docker deployment.
+libpgplot0
+libcpgplot0
