@@ -1,0 +1,14 @@
+build-essential
+gfortran
+git
+make
+funtools
+libfuntools-dev
+libreadline-dev
+libgsl-dev
+libpng-dev
+libx11-dev
+libxaw7-dev
+libxt-dev
+libxmu-dev
+pgplot5
