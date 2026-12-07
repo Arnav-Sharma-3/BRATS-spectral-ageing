@@ -54,10 +54,15 @@ def ensure_brats(executable: str = "") -> Path:
         install = BUILD_ROOT / "install"
         install.mkdir(parents=True, exist_ok=True)
         lib = "/usr/lib/x86_64-linux-gnu"
+        pgplot = os.environ.get("PGPLOT_LIB", "/usr/lib/pgplot5")
+        x11_lib = os.environ.get("X11_LIB", "/usr/lib/x86_64-linux-gnu")
+        # Keep FUNTOOLS pointed at the system include root: upstream's source
+        # includes <funtools/funtools.h> after the compatibility patch.
         log = _run([
             "make", "brats", f"INSTALLFROM={source / 'brats'}/",
-            f"INSTALLTO={install}", f"PGPLOT={lib}", f"LIBS={lib}",
-            "INCLUDE=/usr/include", f"X11LIBS={lib}", f"FUNTOOLS={lib}",
+            f"INSTALLTO={install}", f"PGPLOT={pgplot}",
+            f"LIBS={x11_lib}", "INCLUDE=/usr/include",
+            f"X11LIBS={x11_lib}", "FUNTOOLS=/usr/include",
         ], cwd=source / "brats", timeout=900)
         if not binary.is_file():
             raise BratsBuildError("BRATS build produced no executable.\n" + log[-12000:])
