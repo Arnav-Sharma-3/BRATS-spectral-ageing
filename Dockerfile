@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PGPLOT_DIR=/usr/lib/pgplot5/ \
@@ -17,6 +17,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN python3 -m pip install --no-cache-dir -r requirements.txt
 COPY . .
+RUN python3 -c "from brats_backend.runner import ensure_brats; print('Built:', ensure_brats())"
 RUN useradd --create-home --uid 10001 appuser \
     && mkdir -p /opt/brats-cache \
     && chown -R appuser:appuser /app /opt/brats-cache
